@@ -6,7 +6,6 @@
 <title>Dan Alves</title>
 <link rel="preload" href="/fonts/Alpes-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/SharpSerifText-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/projects/01.png" as="image">
 <style>
   /* Two faces, both subset to Latin. Alpes Bold sets the name; Sharp Serif
      Text sets everything else. */
@@ -128,6 +127,7 @@
     scrollbar-width: none;
   }
   .feed::-webkit-scrollbar { display: none; }
+  .feed.is-multi { cursor: pointer; }
   .feed:focus-visible { outline: none; }
 
   /* Exactly one viewport per slide, so every swipe lands cleanly. */
@@ -173,9 +173,15 @@
 
   <main class="feed" id="feed" tabindex="0" aria-label="Projects">
     <noscript>
-      <div class="slide"><div class="square"><img src="/projects/01.png" alt="Olive — mobile app scanning a product barcode"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/02.png" alt="E-commerce storefront on a desktop display"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/03.png" alt="Comunal — mobile app landing screen"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p01/01.webp" alt="Platform for clipping campaigns"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p02/01.webp" alt="Apparel storefront"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p03/01.webp" alt="Internal web tool"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p04/01.webp" alt="Mobile app for Olive"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p05/01.webp" alt="Website for Roy Nachum"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p06/01.webp" alt="Graphic tee"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p07/01.webp" alt="Store for Awake"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p08/01.webp" alt="Hoodie graphic"></div></div>
+      <div class="slide"><div class="square"><img src="/projects/p09/01.webp" alt="Website for Merger Project"></div></div>
     </noscript>
   </main>
 
@@ -189,22 +195,91 @@
 
 <script>
 (function () {
-  /* PLACEHOLDER COPY — `blurb`, `caption` and `year` are all stand-ins read
-     off the images themselves. Each blurb is two sentences sized to wrap to
-     exactly two lines at the current max-width. */
+  /* PLACEHOLDER COPY — `blurb`, `caption` and `year` are stand-ins read off
+     the images themselves. Each blurb is two sentences sized to wrap to
+     exactly two lines at the current max-width. Slides are in album order. */
   var PROJECTS = [
-    { src: "/projects/01.png",
-      blurb: "A mobile app for scanning products, designed and built end to end. Real copy goes here.",
-      caption: "Mobile app for Olive", year: "2026",
-      alt: "Olive — mobile app scanning a product barcode" },
-    { src: "/projects/02.png",
-      blurb: "An online storefront for a single hero product, built end to end. Real copy goes here.",
-      caption: "E-commerce website", year: "2026",
-      alt: "E-commerce storefront on a desktop display" },
-    { src: "/projects/03.png",
-      blurb: "A mobile app for a members' club, designed and built end to end. Real copy goes here.",
-      caption: "Mobile app for Comunal", year: "2026",
-      alt: "Comunal — mobile app landing screen" }
+    { id: "p01",
+      slides: [
+                "/projects/p01/01.webp",
+                "/projects/p01/02.webp",
+                "/projects/p01/03.webp",
+                "/projects/p01/04.webp"
+              ],
+      blurb: "A platform for running clipping campaigns, designed and built end to end. Real copy here.",
+      caption: "Platform for clipping campaigns", year: "2026" },
+    { id: "p02",
+      slides: [
+                "/projects/p02/01.webp",
+                "/projects/p02/02.webp",
+                "/projects/p02/03.webp",
+                "/projects/p02/04.webp",
+                "/projects/p02/05.webp"
+              ],
+      blurb: "An apparel storefront built mobile first, from art direction to build. Real copy here.",
+      caption: "Apparel storefront", year: "2026" },
+    { id: "p03",
+      slides: [
+                "/projects/p03/01.webp",
+                "/projects/p03/02.webp",
+                "/projects/p03/03.webp",
+                "/projects/p03/04.webp",
+                "/projects/p03/05.webp"
+              ],
+      blurb: "An internal web tool for tracking and reporting at scale. Real copy goes here soon.",
+      caption: "Internal web tool", year: "2026" },
+    { id: "p04",
+      slides: [
+                "/projects/p04/01.webp",
+                "/projects/p04/02.webp",
+                "/projects/p04/03.webp",
+                "/projects/p04/04.webp",
+                "/projects/p04/05.webp",
+                "/projects/p04/06.webp"
+              ],
+      blurb: "A mobile app for scanning products, designed and built end to end. Real copy here.",
+      caption: "Mobile app for Olive", year: "2026" },
+    { id: "p05",
+      slides: [
+                "/projects/p05/01.webp",
+                "/projects/p05/02.webp"
+              ],
+      blurb: "An artist portfolio site built around full-bleed imagery. Real copy goes here soon.",
+      caption: "Website for Roy Nachum", year: "2026" },
+    { id: "p06",
+      slides: [
+                "/projects/p06/01.webp",
+                "/projects/p06/02.webp",
+                "/projects/p06/03.webp",
+                "/projects/p06/04.webp"
+              ],
+      blurb: "A graphic tee developed from first sketch through to final print. Real copy here.",
+      caption: "Graphic tee", year: "2026" },
+    { id: "p07",
+      slides: [
+                "/projects/p07/01.webp",
+                "/projects/p07/02.webp",
+                "/projects/p07/03.webp",
+                "/projects/p07/04.webp",
+                "/projects/p07/05.webp"
+              ],
+      blurb: "A merch store with art direction to match the release. Real copy goes here soon.",
+      caption: "Store for Awake", year: "2026" },
+    { id: "p08",
+      slides: [
+                "/projects/p08/01.webp",
+                "/projects/p08/02.webp",
+                "/projects/p08/03.webp"
+              ],
+      blurb: "A hoodie graphic drawn, lettered and prepared for print. Real copy goes here soon.",
+      caption: "Hoodie graphic", year: "2026" },
+    { id: "p09",
+      slides: [
+                "/projects/p09/01.webp",
+                "/projects/p09/02.webp"
+              ],
+      blurb: "A studio site built around a long index and large imagery. Real copy goes here.",
+      caption: "Website for Merger Project", year: "2026" }
   ];
 
   var feed = document.getElementById("feed");
@@ -213,6 +288,32 @@
   var blurb = document.getElementById("blurb");
   var N = PROJECTS.length;
   if (!N) return;
+
+  /* Fresh order on every load. The opener is also checked against the last
+     visit's so a reload never lands on the same project twice running —
+     a plain shuffle would repeat it one time in nine. */
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var ORDER = shuffle(PROJECTS.slice());
+  var LAST_KEY = "grad:lastFirst";
+  var lastFirst = null;
+  try { lastFirst = localStorage.getItem(LAST_KEY); } catch (e) {}
+  if (lastFirst && N > 1 && ORDER[0].id === lastFirst) {
+    var swap = 1 + Math.floor(Math.random() * (N - 1));
+    var tmp = ORDER[0]; ORDER[0] = ORDER[swap]; ORDER[swap] = tmp;
+  }
+  try { localStorage.setItem(LAST_KEY, ORDER[0].id); } catch (e) {}
+
+  // Which slide of each project is showing, indexed by position in ORDER.
+  var photo = ORDER.map(function () { return 0; });
+  // Every copy's <img> for a given position, so a tap updates all of them.
+  var imgsAt = ORDER.map(function () { return []; });
 
   /* The set is rendered several times over and the scroll position is parked
      in the middle copy. Scrolling off either end lands on identical content,
@@ -225,22 +326,32 @@
   feed.innerHTML = "";
   for (var c = 0; c < COPIES; c++) {
     for (var i = 0; i < N; i++) {
+      var project = ORDER[i];
       var slide = document.createElement("div");
       slide.className = "slide";
       var square = document.createElement("div");
       square.className = "square";
       var img = document.createElement("img");
-      img.src = PROJECTS[i].src;
+      img.src = project.slides[0];
       // Only the home copy is exposed to assistive tech; the rest are dupes.
-      img.alt = c === HOME ? PROJECTS[i].alt : "";
+      img.alt = c === HOME ? slideLabel(i, 0) : "";
       if (c !== HOME) square.setAttribute("aria-hidden", "true");
       img.decoding = "async";
       img.draggable = false;
       if (c === HOME && i === 0) img.fetchPriority = "high";
+      else img.loading = "lazy";
+      imgsAt[i].push(img);
       square.appendChild(img);
       slide.appendChild(square);
       feed.appendChild(slide);
     }
+  }
+
+  function slideLabel(pos, n) {
+    var p = ORDER[pos];
+    return p.slides.length > 1
+      ? p.caption + " — slide " + (n + 1) + " of " + p.slides.length
+      : p.caption;
   }
 
   function slideHeight() {
@@ -269,6 +380,33 @@
     return ((Math.round(feed.scrollTop / h) % N) + N) % N;
   }
 
+  /* Tapping cuts straight to the next slide of the project in view and wraps
+     at the end. Every copy of that project is updated together, so the loop's
+     repositioning never reveals a stale slide. */
+  function step(pos, delta) {
+    var p = ORDER[pos];
+    if (p.slides.length < 2) return;
+    photo[pos] = (photo[pos] + delta + p.slides.length) % p.slides.length;
+    var src = p.slides[photo[pos]];
+    var label = slideLabel(pos, photo[pos]);
+    imgsAt[pos].forEach(function (img) {
+      img.src = src;
+      if (img.alt !== "") img.alt = label;
+    });
+  }
+
+  /* Pull the rest of a project's slides into cache as soon as it comes into
+     view, so a tap is an instant cut rather than a fetch. */
+  function preload(pos) {
+    var p = ORDER[pos];
+    if (p.primed) return;
+    p.primed = true;
+    for (var k = 1; k < p.slides.length; k++) {
+      var im = new Image();
+      im.src = p.slides[k];
+    }
+  }
+
   /* The caption tracks whichever square is closest to settled, so it flips
      halfway through a swipe rather than waiting for the scroll to stop. */
   var shown = -1;
@@ -276,9 +414,11 @@
     var i = currentIndex();
     if (i === shown) return;
     shown = i;
-    blurb.textContent = PROJECTS[i].blurb;
-    captionTitle.textContent = PROJECTS[i].caption;
-    captionYear.textContent = PROJECTS[i].year;
+    blurb.textContent = ORDER[i].blurb;
+    captionTitle.textContent = ORDER[i].caption;
+    captionYear.textContent = ORDER[i].year;
+    feed.classList.toggle("is-multi", ORDER[i].slides.length > 1);
+    preload(i);
   }
 
   var captionQueued = false;
@@ -300,6 +440,8 @@
   // Start on the first project, in the home copy.
   feed.scrollTop = HOME * cycle();
   renderCaption();
+
+  feed.addEventListener("click", function () { step(currentIndex(), 1); });
 
   /* Normalizing mid-gesture cancels iOS momentum, so the reposition waits for
      the scroll to settle. */
@@ -326,6 +468,10 @@
       e.preventDefault(); goTo(1);
     } else if (e.key === "ArrowUp" || e.key === "PageUp") {
       e.preventDefault(); goTo(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault(); step(currentIndex(), 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault(); step(currentIndex(), -1);
     }
   });
 
