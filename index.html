@@ -82,7 +82,7 @@
      than the contact lines, so its line box is pinned to the same cadence
      rather than left to its own font metrics — otherwise it steps out of
      the block. */
-  .name, .contact, .caption {
+  .name, .contact, .caption, .blurb {
     line-height: var(--line);
   }
 
@@ -97,6 +97,20 @@
   /* The mockup sets every figure as an oldstyle/text figure. */
   .contact, .caption {
     font-variant-numeric: oldstyle-nums;
+  }
+
+  /* Desktop only. The height floor keeps it off a phone held sideways,
+     which clears the width test but is still a phone.
+     max-width is what holds the blurb to two lines — widen or narrow it if
+     the real copy wraps to one line or spills to three. */
+  .blurb {
+    display: none;
+    max-width: 320px;
+    margin-bottom: var(--line);
+  }
+
+  @media (min-width: 768px) and (min-height: 600px) {
+    .blurb { display: block; }
   }
 
   .contact a {
@@ -165,8 +179,9 @@
     </noscript>
   </main>
 
-  <footer>
-    <p class="caption" aria-live="polite">
+  <footer aria-live="polite">
+    <p class="blurb" id="blurb"></p>
+    <p class="caption">
       <span id="caption-title"></span><br>
       <span id="caption-year"></span>
     </p>
@@ -174,20 +189,28 @@
 
 <script>
 (function () {
-  /* PLACEHOLDER COPY — the descriptions and years below are guesses read off
-     the images themselves. Replace `caption` and `year` with the real ones. */
+  /* PLACEHOLDER COPY — `blurb`, `caption` and `year` are all stand-ins read
+     off the images themselves. Each blurb is two sentences sized to wrap to
+     exactly two lines at the current max-width. */
   var PROJECTS = [
-    { src: "/projects/01.png", caption: "Mobile app for Olive", year: "2026",
+    { src: "/projects/01.png",
+      blurb: "A mobile app for scanning products, designed and built end to end. Real copy goes here.",
+      caption: "Mobile app for Olive", year: "2026",
       alt: "Olive — mobile app scanning a product barcode" },
-    { src: "/projects/02.png", caption: "E-commerce website", year: "2026",
+    { src: "/projects/02.png",
+      blurb: "An online storefront for a single hero product, built end to end. Real copy goes here.",
+      caption: "E-commerce website", year: "2026",
       alt: "E-commerce storefront on a desktop display" },
-    { src: "/projects/03.png", caption: "Mobile app for Comunal", year: "2026",
+    { src: "/projects/03.png",
+      blurb: "A mobile app for a members' club, designed and built end to end. Real copy goes here.",
+      caption: "Mobile app for Comunal", year: "2026",
       alt: "Comunal — mobile app landing screen" }
   ];
 
   var feed = document.getElementById("feed");
   var captionTitle = document.getElementById("caption-title");
   var captionYear = document.getElementById("caption-year");
+  var blurb = document.getElementById("blurb");
   var N = PROJECTS.length;
   if (!N) return;
 
@@ -253,6 +276,7 @@
     var i = currentIndex();
     if (i === shown) return;
     shown = i;
+    blurb.textContent = PROJECTS[i].blurb;
     captionTitle.textContent = PROJECTS[i].caption;
     captionYear.textContent = PROJECTS[i].year;
   }
