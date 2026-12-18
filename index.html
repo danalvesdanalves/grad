@@ -2,20 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dan Alves</title>
-<link rel="preload" href="/fonts/Alpes-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/SharpSerifText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Dan Alves — Select Works 2022–2026">
+
 <style>
-  /* Two faces, both subset to Latin. Alpes Bold sets the name; Sharp Serif
-     Text sets everything else. */
-  @font-face {
-    font-family: "Alpes";
-    src: url("/fonts/Alpes-Bold.woff2") format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
   @font-face {
     font-family: "Sharp Serif Text";
     src: url("/fonts/SharpSerifText-Regular.woff2") format("woff2");
@@ -25,466 +16,147 @@
   }
 
   :root {
-    --ink: #A6A6A6;
+    --ink: #000000;
+    --paper: #ffffff;
     --pad: 36px;
+    --col: 402px;
     --line: 18px;
     --serif: "Sharp Serif Text", Georgia, "Times New Roman", serif;
-    --sans: "Alpes", system-ui, "Helvetica Neue", Arial, sans-serif;
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
 
   html {
     font-family: var(--serif);
     font-size: 14px;
     font-synthesis: none;
-  }
-
-  button, input, select, textarea,
-  code, pre, kbd, samp {
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-  }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    background: var(--paper);
   }
 
   body {
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    margin: 0;
+    padding: var(--pad);
+    color: var(--ink);
+    background: var(--paper);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Both text blocks float over the feed in opposite corners. They ignore
-     pointer events so they can never eat a swipe; only the contact links
-     take them back. */
-  header, footer {
-    position: fixed;
-    left: 0;
-    padding: var(--pad);
-    z-index: 2;
-    pointer-events: none;
+  .column {
+    width: var(--col);
+    max-width: 100%;
   }
-  header { top: 0; }
-  footer { bottom: 0; }
 
-  p { margin: 0; }
-
-  /* Every line of text on the page shares one rhythm. The name is smaller
-     than the contact lines, so its line box is pinned to the same cadence
-     rather than left to its own font metrics — otherwise it steps out of
-     the block. */
-  .name, .contact, .caption, .blurb {
+  p {
+    margin: 0;
     line-height: var(--line);
-  }
-
-  .name {
-    font-family: var(--sans);
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 0.015em;
-    text-transform: uppercase;
-  }
-
-  /* The mockup sets every figure as an oldstyle/text figure. */
-  .contact, .caption {
     font-variant-numeric: oldstyle-nums;
   }
 
-  /* Desktop only. The height floor keeps it off a phone held sideways,
-     which clears the width test but is still a phone.
-     max-width is what holds the blurb to two lines — widen or narrow it if
-     the real copy wraps to one line or spills to three. */
-  .blurb {
-    display: none;
-    max-width: 320px;
-    margin-bottom: var(--line);
-  }
-
-  @media (min-width: 768px) and (min-height: 600px) {
-    .blurb { display: block; }
-  }
-
-  .contact a {
-    color: inherit;
-    text-decoration: none;
-    pointer-events: auto;
-  }
-
-  .feed {
-    height: 100%;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: y mandatory;
-    scrollbar-width: none;
-  }
-  .feed::-webkit-scrollbar { display: none; }
-  .feed.is-multi { cursor: pointer; }
-  .feed:focus-visible { outline: none; }
-
-  /* Exactly one viewport per slide, so every swipe lands cleanly. */
-  .slide {
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  /* The square runs edge to edge on whichever axis is shorter and centers on
-     the other: full width on a portrait screen, full height on a landscape
-     one. Either way it never exceeds the viewport, which is what keeps the
-     scroll one-slide-per-swipe. */
-  .square {
-    position: relative;
-    width: min(100%, 100vh);
-    width: min(100%, 100dvh);
-    aspect-ratio: 1 / 1;
-  }
-
-  .square img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
+  /* One blank line between stanzas, on the same rhythm as the text. */
+  p + p { margin-top: var(--line); }
 </style>
 </head>
+
 <body>
-  <header>
-    <p class="name">Dan Alves</p>
-    <p class="contact">
-      <a href="tel:+19736186887">+1 973 618 6887</a><br>
-      <a href="mailto:mralvesoffice@gmail.com">mralvesoffice@gmail.com</a>
-    </p>
-  </header>
+  <main class="column">
+    <p>Dan&nbsp;Alves</p>
 
-  <main class="feed" id="feed" tabindex="0" aria-label="Projects">
-    <noscript>
-      <div class="slide"><div class="square"><img src="/projects/p01/01.webp" alt="Clipping campaign platform"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p02/01.webp" alt="Los Angeles Apparel app"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p03/01.webp" alt="Offset"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p04/01.webp" alt="Olive"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p06/01.webp" alt="Mercer Project"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p07/01.webp" alt="McDonald's merch drop"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p08/01.webp" alt="Awaken store"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p09/01.webp" alt="Beast merch"></div></div>
-      <div class="slide"><div class="square"><img src="/projects/p10/01.webp" alt="Website for Roy Nachum"></div></div>
-    </noscript>
+    <p>Select Works 2022–2026</p>
+
+    <p>300 E Green St<br>
+       Pasadena, CA 91101<br>
+       December 17-19, 2026</p>
+
+    <p>Two works exist simultaneously.</p>
+
+    <p>One exists digitally.<br>
+       The other exists physically.</p>
+
+    <p>A camera observes an audience.<br>
+       An audience observes an object.<br>
+       Another audience observes the audience.</p>
+
+    <p>The physical work consists of 2,000 books.<br>
+       An interview.<br>
+       100 pages of selected works.</p>
+
+    <p>The books are free to take.<br>
+       The audience is invited to participate<br>
+       in the gradual disappearance of the work.</p>
+
+    <p>I like to read the comments beneath my work.<br>
+       I like to see how far the mind can distort something<br>
+       in the absence of the person who created it.</p>
+
+    <p>Watching a faculty member ask another if I was “a pain in the ass,”<br>
+       only to realize he was on camera,<br>
+       is part of the work itself.</p>
+
+    <p>In my absence,<br>
+       the imagination of a stranger is free to run wild.</p>
+
+    <p>My presence would otherwise ground the work.</p>
+
+    <p>I have become increasingly interested<br>
+       in relinquishing control over the narrative<br>
+       while retaining the ability to observe it.</p>
+
+    <p>To see how far it can travel.<br>
+       How much it can distort.<br>
+       How distant it can become from its origin.</p>
+
+    <p>There is a certain pleasure in becoming detached<br>
+       from something you have created.</p>
+
+    <p>You begin to observe its reception<br>
+       with curiosity rather than sensitivity.<br>
+       You no longer feel implicated in every interpretation.<br>
+       You understand that what someone sees in the work<br>
+       does not necessarily have anything to do with you.</p>
+
+    <p>I enjoy watching people arrive at conclusions<br>
+       I could never have arrived at myself.</p>
+
+    <p>I believe art and design are languages<br>
+       far more complex than written or spoken language.</p>
+
+    <p>To stand beside the work and explain it<br>
+       would be to dilute it.</p>
+
+    <p>In the absence of its creator,<br>
+       there is no one to confront.<br>
+       No one to seek reassurance from.<br>
+       No one to validate an interpretation.</p>
+
+    <p>The work is left to exist independently.</p>
+
+    <p>On Thursday evening,<br>
+       the camera stopped working.</p>
+
+    <p>Ironically, the conditions I had imposed upon the audience<br>
+       had now been imposed upon me.</p>
+
+    <p>I was no longer able to observe the work.<br>
+       I could only speculate about what was taking place.</p>
+
+    <p>In the absence of an image,<br>
+       my imagination began to produce its own.</p>
+
+    <p>The very ambiguity I had afforded the audience<br>
+       through my absence<br>
+       had now been afforded to me through theirs.</p>
+
+    <p>I had become a spectator of my own work<br>
+       without the privilege of seeing it.</p>
+
+    <p>There is a certain beauty in allowing a narrative<br>
+       to spiral into something that could never have existed<br>
+       had everything been made visible.</p>
+
+    <p>I am interested in witnessing it.<br>
+       Even when I cannot.</p>
   </main>
-
-  <footer aria-live="polite">
-    <p class="blurb" id="blurb"></p>
-    <p class="caption">
-      <span id="caption-title"></span><br>
-      <span id="caption-year"></span>
-    </p>
-  </footer>
-
-<script>
-(function () {
-  /* PLACEHOLDER COPY — `blurb`, `caption` and `year` are stand-ins read off
-     the images themselves. Each blurb is two sentences sized to wrap to
-     exactly two lines at the current max-width. Slides are in album order. */
-  var PROJECTS = [
-    { id: "p01",
-      slides: [
-                "/projects/p01/01.webp",
-                "/projects/p01/02.webp",
-                "/projects/p01/03.webp",
-                "/projects/p01/04.webp"
-              ],
-      blurb: "Creators find campaigns, post clips, get paid. I designed the dashboard and app.",
-      caption: "Clipping campaign platform", year: "2026" },
-    { id: "p02",
-      slides: [
-                "/projects/p02/01.webp",
-                "/projects/p02/02.webp",
-                "/projects/p02/03.webp",
-                "/projects/p02/04.webp",
-                "/projects/p02/05.webp"
-              ],
-      blurb: "A shopping app for Los Angeles Apparel. Explore feed through to cart and account.",
-      caption: "Los Angeles Apparel app", year: "2026" },
-    { id: "p03",
-      slides: [
-                "/projects/p03/01.webp",
-                "/projects/p03/02.webp",
-                "/projects/p03/03.webp",
-                "/projects/p03/04.webp",
-                "/projects/p03/05.webp"
-              ],
-      blurb: "Identity for an AI model built for finance. Product, print and transit boards.",
-      caption: "Offset", year: "2026" },
-    { id: "p04",
-      slides: [
-                "/projects/p04/01.webp",
-                "/projects/p04/02.webp",
-                "/projects/p04/03.webp",
-                "/projects/p04/04.webp",
-                "/projects/p04/05.webp"
-              ],
-      blurb: "Scan a barcode, score what's inside. Pantry app from scanner to product sheet.",
-      caption: "Olive", year: "2026" },
-    { id: "p06",
-      slides: [
-                "/projects/p06/01.webp",
-                "/projects/p06/02.webp"
-              ],
-      blurb: "A studio site built on a long project index. The list carries the navigation.",
-      caption: "Mercer Project", year: "2026" },
-    { id: "p07",
-      slides: [
-                "/projects/p07/01.webp",
-                "/projects/p07/02.webp",
-                "/projects/p07/03.webp",
-                "/projects/p07/04.webp"
-              ],
-      blurb: "A limited McDonald's drop and the shop behind it. Graphics, tees and crops.",
-      caption: "McDonald's merch drop", year: "2026" },
-    { id: "p08",
-      slides: [
-                "/projects/p08/01.webp",
-                "/projects/p08/02.webp",
-                "/projects/p08/03.webp",
-                "/projects/p08/04.webp",
-                "/projects/p08/05.webp"
-              ],
-      blurb: "A store drawn in blackletter and orange. Product pages, cart and lookbook.",
-      caption: "Awaken store", year: "2026" },
-    { id: "p09",
-      slides: [
-                "/projects/p09/01.webp",
-                "/projects/p09/02.webp",
-                "/projects/p09/03.webp"
-              ],
-      blurb: "A collegiate merch capsule — hoodie and tee. Arched lettering drawn for print.",
-      caption: "Beast merch", year: "2026" },
-    { id: "p10",
-      slides: [
-                "/projects/p10/01.webp",
-                "/projects/p10/02.webp"
-              ],
-      blurb: "A portfolio site for the artist Roy Nachum. An archive grid carries the work.",
-      caption: "Website for Roy Nachum", year: "2026" }
-  ];
-
-  var feed = document.getElementById("feed");
-  var captionTitle = document.getElementById("caption-title");
-  var captionYear = document.getElementById("caption-year");
-  var blurb = document.getElementById("blurb");
-  var N = PROJECTS.length;
-  if (!N) return;
-
-  /* Fresh order on every load. The opener is also checked against the last
-     visit's so a reload never lands on the same project twice running —
-     a plain shuffle would repeat it one time in nine. */
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-
-  var ORDER = shuffle(PROJECTS.slice());
-  var LAST_KEY = "grad:lastFirst";
-  var lastFirst = null;
-  try { lastFirst = localStorage.getItem(LAST_KEY); } catch (e) {}
-  if (lastFirst && N > 1 && ORDER[0].id === lastFirst) {
-    var swap = 1 + Math.floor(Math.random() * (N - 1));
-    var tmp = ORDER[0]; ORDER[0] = ORDER[swap]; ORDER[swap] = tmp;
-  }
-  try { localStorage.setItem(LAST_KEY, ORDER[0].id); } catch (e) {}
-
-  // Which slide of each project is showing, indexed by position in ORDER.
-  var photo = ORDER.map(function () { return 0; });
-  // Every copy's <img> for a given position, so a tap updates all of them.
-  var imgsAt = ORDER.map(function () { return []; });
-
-  /* The set is rendered several times over and the scroll position is parked
-     in the middle copy. Scrolling off either end lands on identical content,
-     so shifting the position back by a whole cycle afterwards is invisible —
-     that's the loop. The spare copies are runway: a fling has to outrun two
-     full cycles before it can reach a real edge. */
-  var COPIES = 5;
-  var HOME = Math.floor(COPIES / 2);
-
-  feed.innerHTML = "";
-  for (var c = 0; c < COPIES; c++) {
-    for (var i = 0; i < N; i++) {
-      var project = ORDER[i];
-      var slide = document.createElement("div");
-      slide.className = "slide";
-      var square = document.createElement("div");
-      square.className = "square";
-      var img = document.createElement("img");
-      img.src = project.slides[0];
-      // Only the home copy is exposed to assistive tech; the rest are dupes.
-      img.alt = c === HOME ? slideLabel(i, 0) : "";
-      if (c !== HOME) square.setAttribute("aria-hidden", "true");
-      img.decoding = "async";
-      img.draggable = false;
-      if (c === HOME && i === 0) img.fetchPriority = "high";
-      else img.loading = "lazy";
-      imgsAt[i].push(img);
-      square.appendChild(img);
-      slide.appendChild(square);
-      feed.appendChild(slide);
-    }
-  }
-
-  function slideLabel(pos, n) {
-    var p = ORDER[pos];
-    return p.slides.length > 1
-      ? p.caption + " — slide " + (n + 1) + " of " + p.slides.length
-      : p.caption;
-  }
-
-  function slideHeight() {
-    return feed.firstElementChild ? feed.firstElementChild.getBoundingClientRect().height : 0;
-  }
-
-  function cycle() {
-    return slideHeight() * N;
-  }
-
-  /* Pull the scroll position back into the home copy. Content repeats every
-     cycle, so the shift never shows. */
-  function normalize() {
-    var C = cycle();
-    if (!C) return;
-    var base = HOME * C;
-    var p = feed.scrollTop;
-    var rel = ((p - base) % C + C) % C;
-    var target = base + rel;
-    if (Math.abs(target - p) > 0.5) feed.scrollTop = target;
-  }
-
-  function currentIndex() {
-    var h = slideHeight();
-    if (!h) return 0;
-    return ((Math.round(feed.scrollTop / h) % N) + N) % N;
-  }
-
-  /* Tapping cuts straight to the next slide of the project in view and wraps
-     at the end. Every copy of that project is updated together, so the loop's
-     repositioning never reveals a stale slide. */
-  function step(pos, delta) {
-    var p = ORDER[pos];
-    if (p.slides.length < 2) return;
-    photo[pos] = (photo[pos] + delta + p.slides.length) % p.slides.length;
-    var src = p.slides[photo[pos]];
-    var label = slideLabel(pos, photo[pos]);
-    imgsAt[pos].forEach(function (img) {
-      img.src = src;
-      if (img.alt !== "") img.alt = label;
-    });
-  }
-
-  /* Pull the rest of a project's slides into cache as soon as it comes into
-     view, so a tap is an instant cut rather than a fetch. */
-  function preload(pos) {
-    var p = ORDER[pos];
-    if (p.primed) return;
-    p.primed = true;
-    for (var k = 1; k < p.slides.length; k++) {
-      var im = new Image();
-      im.src = p.slides[k];
-    }
-  }
-
-  /* The caption tracks whichever square is closest to settled, so it flips
-     halfway through a swipe rather than waiting for the scroll to stop. */
-  var shown = -1;
-  function renderCaption() {
-    var i = currentIndex();
-    if (i === shown) return;
-    shown = i;
-    blurb.textContent = ORDER[i].blurb;
-    captionTitle.textContent = ORDER[i].caption;
-    captionYear.textContent = ORDER[i].year;
-    feed.classList.toggle("is-multi", ORDER[i].slides.length > 1);
-    preload(i);
-  }
-
-  var captionQueued = false;
-  function queueCaption() {
-    if (captionQueued) return;
-    captionQueued = true;
-    requestAnimationFrame(function () {
-      captionQueued = false;
-      renderCaption();
-    });
-  }
-
-  function goTo(delta) {
-    var h = slideHeight();
-    if (!h) return;
-    feed.scrollTo({ top: Math.round(feed.scrollTop / h) * h + delta * h, behavior: "smooth" });
-  }
-
-  // Start on the first project, in the home copy.
-  feed.scrollTop = HOME * cycle();
-  renderCaption();
-
-  feed.addEventListener("click", function () { step(currentIndex(), 1); });
-
-  /* Normalizing mid-gesture cancels iOS momentum, so the reposition waits for
-     the scroll to settle. */
-  var settleTimer;
-  if ("onscrollend" in window) {
-    feed.addEventListener("scrollend", normalize);
-  }
-  feed.addEventListener("scroll", function () {
-    queueCaption();
-    /* Safety net: within half a cycle of a real edge, reposition right away
-       rather than risk the scroll dead-ending. Losing momentum beats hitting
-       a wall, and this only fires if a fling has outrun the settle handler. */
-    var C = cycle();
-    if (C) {
-      var p = feed.scrollTop;
-      if (p < C * 0.5 || p > (COPIES - 0.5) * C) normalize();
-    }
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(normalize, 140);
-  }, { passive: true });
-
-  feed.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
-      e.preventDefault(); goTo(1);
-    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-      e.preventDefault(); goTo(-1);
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault(); step(currentIndex(), 1);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault(); step(currentIndex(), -1);
-    }
-  });
-
-  // Keep the same project in view when the square resizes with the window.
-  var raf;
-  window.addEventListener("resize", function () {
-    var idx = currentIndex();
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function () {
-      var h = slideHeight();
-      if (h) feed.scrollTop = HOME * cycle() + idx * h;
-    });
-  });
-})();
-</script>
 </body>
 </html>
