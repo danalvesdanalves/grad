@@ -7,10 +7,12 @@
 <meta name="description" content="Dan Alves — Select Works 2022–2026">
 
 <style>
+  /* Sharp Serif Text Bold, declared across the whole weight range so it
+     answers every weight without the browser synthesising anything. */
   @font-face {
     font-family: "Sharp Serif Text";
-    src: url("/fonts/SharpSerifText-Regular.woff2") format("woff2");
-    font-weight: 400;
+    src: url("/fonts/SharpSerifText-Bold.woff2") format("woff2");
+    font-weight: 100 900;
     font-style: normal;
     font-display: swap;
   }
@@ -20,7 +22,7 @@
     --paper: #ffffff;
     --pad: 36px;
     --col: 402px;
-    --line: 18px;
+    --line: 17px;
     --serif: "Sharp Serif Text", Georgia, "Times New Roman", serif;
   }
 
@@ -28,7 +30,9 @@
 
   html {
     font-family: var(--serif);
-    font-size: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
     font-synthesis: none;
     -webkit-text-size-adjust: 100%;
     background: var(--paper);
